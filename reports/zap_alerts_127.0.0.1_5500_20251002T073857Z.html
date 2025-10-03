@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset='utf-8'><title>ZAP Alerts Summary</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;padding:16px}h1{color:#1f4b99}table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ddd;padding:8px}th{background:#f4f6fb}</style></head><body>
+<h1>ZAP Alerts Summary for http://127.0.0.1:5500</h1>
+<p>Generated: 20251002T073857Z UTC</p>
+<table><thead><tr><th>Risk</th><th>Name</th><th>URL</th><th>Param</th><th>Other Info</th></tr></thead><tbody>
+<tr><td>Medium</td><td>Missing Anti-clickjacking Header</td><td style='word-break:break-all'>http://127.0.0.1:5500</td><td>x-frame-options</td><td></td></tr>
+<tr><td>Medium</td><td>Content Security Policy (CSP) Header Not Set</td><td style='word-break:break-all'>http://127.0.0.1:5500/robots.txt</td><td></td><td></td></tr>
+<tr><td>Medium</td><td>Content Security Policy (CSP) Header Not Set</td><td style='word-break:break-all'>http://127.0.0.1:5500</td><td></td><td></td></tr>
+<tr><td>Low</td><td>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</td><td style='word-break:break-all'>http://127.0.0.1:5500</td><td></td><td>SimpleHTTP/0.6 Python/3.11.2</td></tr>
+<tr><td>Low</td><td>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</td><td style='word-break:break-all'>http://127.0.0.1:5500/robots.txt</td><td></td><td>SimpleHTTP/0.6 Python/3.11.2</td></tr>
+<tr><td>Low</td><td>X-Content-Type-Options Header Missing</td><td style='word-break:break-all'>http://127.0.0.1:5500</td><td>x-content-type-options</td><td>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</td></tr>
+<tr><td>Medium</td><td>ZAP is Out of Date</td><td style='word-break:break-all'>http://127.0.0.1:5500</td><td></td><td>The latest version of ZAP is 2.16.1</td></tr>
+<tr><td>Medium</td><td>Missing Anti-clickjacking Header</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td>x-frame-options</td><td></td></tr>
+<tr><td>Medium</td><td>Content Security Policy (CSP) Header Not Set</td><td style='word-break:break-all'>http://127.0.0.1:5500/sitemap.xml</td><td></td><td></td></tr>
+<tr><td>Medium</td><td>Content Security Policy (CSP) Header Not Set</td><td style='word-break:break-all'>http://127.0.0.1:5500/payment</td><td></td><td></td></tr>
+<tr><td>Low</td><td>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</td><td style='word-break:break-all'>http://127.0.0.1:5500/payment</td><td></td><td>SimpleHTTP/0.6 Python/3.11.2</td></tr>
+<tr><td>Low</td><td>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</td><td style='word-break:break-all'>http://127.0.0.1:5500/sitemap.xml</td><td></td><td>SimpleHTTP/0.6 Python/3.11.2</td></tr>
+<tr><td>Informational</td><td>Authentication Request Identified</td><td style='word-break:break-all'>http://127.0.0.1:5500/login</td><td>user_id</td><td>userParam=user_id
+userValue=user123&#x27; OR &#x27;1&#x27;=&#x27;1
+passwordParam=password
+referer=http://127.0.0.1:5500/testsite.html</td></tr>
+<tr><td>Medium</td><td>Content Security Policy (CSP) Header Not Set</td><td style='word-break:break-all'>http://127.0.0.1:5500/support</td><td></td><td></td></tr>
+<tr><td>Low</td><td>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</td><td style='word-break:break-all'>http://127.0.0.1:5500/support</td><td></td><td>SimpleHTTP/0.6 Python/3.11.2</td></tr>
+<tr><td>Medium</td><td>Content Security Policy (CSP) Header Not Set</td><td style='word-break:break-all'>http://127.0.0.1:5500/login</td><td></td><td></td></tr>
+<tr><td>Low</td><td>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</td><td style='word-break:break-all'>http://127.0.0.1:5500/login</td><td></td><td>SimpleHTTP/0.6 Python/3.11.2</td></tr>
+<tr><td>Medium</td><td>CSP: Wildcard Directive</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td>content-security-policy</td><td>The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined: 
+style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, form-action
+
+The directive(s): form-action are among the directives that do not fallback to default-src, missing/excluding them is the same as allowing anything.</td></tr>
+<tr><td>Medium</td><td>CSP: script-src unsafe-inline</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td>Content-Security-Policy</td><td>script-src includes unsafe-inline.</td></tr>
+<tr><td>Medium</td><td>CSP: style-src unsafe-inline</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td>Content-Security-Policy</td><td>style-src includes unsafe-inline.</td></tr>
+<tr><td>Medium</td><td>Absence of Anti-CSRF Tokens</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td></td><td>No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token] was found in the following HTML form: [Form 1: &quot;password&quot; &quot;user-id&quot; ].</td></tr>
+<tr><td>Medium</td><td>Absence of Anti-CSRF Tokens</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td></td><td>No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token] was found in the following HTML form: [Form 2: &quot;card-num&quot; ].</td></tr>
+<tr><td>Medium</td><td>Absence of Anti-CSRF Tokens</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td></td><td>No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token] was found in the following HTML form: [Form 3: &quot;message&quot; ].</td></tr>
+<tr><td>Informational</td><td>Information Disclosure - Suspicious Comments</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td></td><td>The following pattern was used: \bUSER\b and was detected in the element starting with: &quot;&lt;script&gt;
+        function showMessage(message) {
+            console.log(`[${new Date().toISOString()}] ${message}`);
+       &quot;, see evidence field for the suspicious comment/snippet.</td></tr>
+<tr><td>Low</td><td>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td></td><td>SimpleHTTP/0.6 Python/3.11.2</td></tr>
+<tr><td>Low</td><td>X-Content-Type-Options Header Missing</td><td style='word-break:break-all'>http://127.0.0.1:5500/testsite.html</td><td>x-content-type-options</td><td>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</td></tr>
+</tbody></table>
+</body></html>

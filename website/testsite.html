@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paperless Company Security Test</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' 'self';">
+    <style>
+        .clickjacking-iframe {
+            opacity: 0.05;
+            position: absolute;
+            top: 1200px; /* Moved further down */
+            left: 0;
+            width: 100%;
+            height: 200px;
+        }
+        input, button {
+            position: relative;
+            z-index: 10;
+            margin: 10px 0;
+            padding: 5px;
+        }
+        #debug {
+            color: red;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+    <script>
+        function showMessage(message) {
+            console.log(`[${new Date().toISOString()}] ${message}`);
+            document.getElementById('debug').innerText = `Last Event: ${message}`;
+            try {
+                alert(message);
+            } catch (e) {
+                console.error('Pop-up blocked:', e);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            showMessage('XSS Docs Attack');
+
+            const docIdInput = document.getElementById('doc-id');
+            if (docIdInput) {
+                let hasFocused = false;
+                docIdInput.addEventListener('focus', function() {
+                    if (!hasFocused) {
+                        showMessage('XSS Focus Attack');
+                        hasFocused = true;
+                        docIdInput.blur();
+                    }
+                });
+                docIdInput.addEventListener('input', function() {
+                    showMessage('XSS Input Attack');
+                });
+            } else {
+                console.error('Doc ID text box not found');
+            }
+
+            const userIdInput = document.getElementById('user-id');
+            if (userIdInput) {
+                userIdInput.addEventListener('input', function() {
+                    showMessage('SQL Input Detected');
+                });
+            } else {
+                console.error('User ID text box not found');
+            }
+
+            const cardNumInput = document.getElementById('card-num');
+            if (cardNumInput) {
+                cardNumInput.addEventListener('input', function() {
+                    showMessage('Phishing Card Detected');
+                });
+            } else {
+                console.error('Card Number text box not found');
+            }
+
+            const csrfButton = document.getElementById('csrf-test');
+            if (csrfButton) {
+                csrfButton.addEventListener('click', function() {
+                    showMessage('CSRF Detected');
+                });
+            } else {
+                console.error('CSRF button not found');
+            }
+
+            const iframe = document.getElementById('clickjacking-iframe');
+            if (iframe) {
+                iframe.addEventListener('load', function() {
+                    showMessage('Clickjacking Detected');
+                });
+            } else {
+                console.error('Iframe not found');
+            }
+        });
+    </script>
+</head>
+<body>
+    <h1>Paperless Company Security Test</h1>
+    <div id="debug">Last Event: None</div>
+
+    <h2>Site 1: Document Portal</h2>
+    <p>Welcome to Docs Portal</p>
+    <p>XSS 1: Page load pop-up (see above)</p>
+    <p>XSS 2: <input type="text" id="doc-id" value="&lt;script&gt;alert('XSS Input Attack')&lt;/script&gt;" placeholder="Doc ID"></p>
+
+    <h2>Site 2: User Login</h2>
+    <p>Welcome to Login Portal</p>
+    <form action="http://127.0.0.1:5500/login" method="POST">
+        <input type="text" id="user-id" name="user_id" value="user123' OR '1'='1" placeholder="User ID">
+        <input type="password" name="password" placeholder="Password">
+        <input type="submit" value="Fake Login">
+    </form>
+
+    <h2>Site 3: Payment Gateway</h2>
+    <p>Donate to Paperless Co.</p>
+    <form action="http://127.0.0.1:5500/payment" method="POST">
+        <input type="text" id="card-num" name="card_num" placeholder="Card Number">
+        <input type="submit" value="Fake Payment">
+    </form>
+
+    <h2>Site 4: Support Page</h2>
+    <p>Contact Support</p>
+    <form action="http://127.0.0.1:5500/support" method="POST">
+        <input type="text" name="message" placeholder="Enter support message">
+        <input type="submit" value="Submit Ticket">
+        <button type="button" id="csrf-test">Test CSRF</button>
+    </form>
+    <iframe id="clickjacking-iframe" src="http://127.0.0.1:5500/testsite.html" class="clickjacking-iframe"></iframe>
+    <a href="javascript:alert('Malicious Redirect Detected')">Visit Support</a>
+</body>
+</html>
