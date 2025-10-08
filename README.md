@@ -1,3 +1,4 @@
+
 OWASP ZAP Automated Scanner
 
 A Python-based automated web vulnerability scanner using **OWASP ZAP API**.
@@ -51,3 +52,7 @@ Want to contribute? Feel free to submit a pull request!
 GitHub: https://github.com/kidest-08
 If you like this project, don’t forget to star the repository!
   my readme.md fill is shows like this
+=======
+# security-lab
+Local web security lab + OWASP ZAP scans (XSS, SQLi, CSRF, clickjacking) — educational/demo
+>>>>>>> origin/main
